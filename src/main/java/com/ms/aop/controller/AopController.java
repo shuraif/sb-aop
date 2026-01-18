@@ -2,6 +2,7 @@ package com.ms.aop.controller;
 
 import com.ms.aop.requests.EmployeeRequest;
 import com.ms.aop.requests.JobRequest;
+import com.ms.aop.service.DepartmentService;
 import com.ms.aop.service.EmployeeService;
 import com.ms.aop.service.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,9 @@ public class AopController {
   @Autowired
   JobService jobService;
 
+  @Autowired
+  DepartmentService departmentService;
+
   @GetMapping("/aop")
   public String aop() {
     return "AOP";
@@ -31,7 +35,8 @@ public class AopController {
 
   @PostMapping("/add-job")
   public String logRequest2(@RequestBody JobRequest request) {
-    return jobService.addJob(request);
+   // return jobService.addJob(request);
+    return departmentService.addDepartment(request.getDepartment());
   }
 
 
